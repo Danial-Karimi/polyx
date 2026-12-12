@@ -1,0 +1,71 @@
+/* POLYX design tokens. Every colour, size and motion value used by the site is defined here. */
+:root {
+  color-scheme: dark;
+
+  /* Colour: backgrounds and surfaces */
+  --c-bg-1: #080d18;
+  --c-bg-2: #0d1422;
+  --c-surface: #121d30;
+  --c-surface-2: #192740;
+
+  /* Colour: text (contrast measured against --c-bg-1 / --c-surface) */
+  --c-text: #f3f6fc;
+  --c-text-2: #a7b5cc; /* 9.4:1 on bg-1, 8.1:1 on surface */
+  --c-text-3: #8091ad; /* 6.1:1 on bg-1, 5.3:1 on surface; secondary notes only */
+  --c-ink: #060b16; /* text on accent fills: 5.9:1 */
+
+  /* Colour: accents. Blue leads; violet is a quiet supporting tone. No green. */
+  --c-accent: #5488ff;
+  --c-accent-hover: #6e9cff;
+  --c-accent-2: #76b7ff;
+  --c-violet: #918dff;
+  --c-danger: #ff9bad;
+  --c-focus: #a9ccff;
+
+  /* Colour: lines and fills */
+  --c-border: rgba(255, 255, 255, 0.09);
+  --c-border-strong: rgba(255, 255, 255, 0.16);
+  --c-fill-subtle: rgba(255, 255, 255, 0.035);
+  --c-grid: rgba(118, 183, 255, 0.08);
+
+  /* Typography. Yekan Bakh ships in one weight (400): hierarchy comes from size, colour and space. */
+  --font-sans: var(--font-yekan), Tahoma, 'Segoe UI', system-ui, sans-serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+  --fs-xl: clamp(1.3125rem, 1.15rem + 0.7vw, 1.625rem);
+  --fs-2xl: clamp(1.75rem, 1.3rem + 1.9vw, 2.875rem);
+  --fs-3xl: clamp(2.0625rem, 1.3rem + 3.4vw, 4.25rem);
+  --lh-body: 1.95;
+  --lh-snug: 1.6;
+  --lh-title: 1.4;
+  --lh-display: 1.32;
+
+  /* Layout */
+  --container: 77.5rem;
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 2.5rem);
+  --section-y: clamp(4.5rem, 2.4rem + 7vw, 9rem);
+  --header-h: 4.25rem;
+
+  /* Shape: the 45° cut from the POLYX mark */
+  --cut-s: 10px;
+  --cut-m: 18px;
+  --cut-l: 32px;
+  --radius: 0.5rem;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 640ms;
+}
+
+:root[dir='rtl'] {
+  --start: right;
+  --end: left;
+}
+:root[dir='ltr'] {
+  --start: left;
+  --end: right;
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img">
+  <title>POLYX</title>
+  <!-- Grid: u = 216. Form box 204 to 852 on both axes (648 = 3u), optically nudged +16 toward the open lower-right. -->
+  <!-- P: stem (1u) + bowl (2u tall) ending in a semicircle, radius 216, centre (636,420). -->
+  <!-- X: two 45-degree cuts of equal width. One runs corner to corner of the form, (204,852) to (852,204), through the notch corner (420,636). -->
+  <!-- The other runs from the stem and top junction (420,204) to the bowl centre (636,420). They cross exactly at the bowl centre, so the X takes the counter's place. -->
+  <rect width="1024" height="1024" rx="176" fill="#000000"/>
+  <!-- Facet 1: top wedge -->
+  <path fill="#FFFFFF" d="M465 204H636A216 216 0 0 1 764.6 246.4L636 375Z"/>
+  <!-- Facet 2: stem and left body -->
+  <path fill="#FFFFFF" d="M204 204H375L591 420L204 807Z"/>
+  <!-- Facet 3: bowl sector -->
+  <path fill="#FFFFFF" d="M681 420L809.6 291.4A216 216 0 0 1 809.6 548.6Z"/>
+  <!-- Facet 4: bowl underside -->
+  <path fill="#FFFFFF" d="M636 465L465 636H636A216 216 0 0 0 764.6 593.6Z"/>
+  <!-- Facet 5: stem foot -->
+  <path fill="#FFFFFF" d="M420 681V852H249Z"/>
+</svg>

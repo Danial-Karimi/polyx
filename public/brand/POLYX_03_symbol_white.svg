@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img">
+  <title>POLYX</title>
+  <rect width="1024" height="1024" rx="176" fill="#FFFFFF"/>
+  <path fill="#000000" d="M465 204H636A216 216 0 0 1 764.6 246.4L636 375Z"/>
+  <path fill="#000000" d="M204 204H375L591 420L204 807Z"/>
+  <path fill="#000000" d="M681 420L809.6 291.4A216 216 0 0 1 809.6 548.6Z"/>
+  <path fill="#000000" d="M636 465L465 636H636A216 216 0 0 0 764.6 593.6Z"/>
+  <path fill="#000000" d="M420 681V852H249Z"/>
+</svg>
