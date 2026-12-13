@@ -13,31 +13,53 @@ export const technologyCategories: TechnologyCategory[] = [
     items: [
       { id: 'nextjs', name: 'Next.js', icon: 'nextjs', note: 'به‌کاررفته در همین وب‌سایت' },
       { id: 'react', name: 'React', icon: 'react', note: 'به‌کاررفته در همین وب‌سایت' },
+      { id: 'tailwind', name: 'Tailwind css', note: 'به‌کاررفته در همین وب‌سایت' }
+
     ],
   },
   {
     id: 'backend',
     title: 'مهندسی بک‌اند',
     summary: 'منطق کسب‌وکار، یکپارچه‌سازی سامانه‌ها و لایه‌ی داده‌ی محصول.',
-    items: [],
+    items: [
+            { id: 'laravelgo', name: 'Laravel Golang', note: '' },
+            { id: 'laravelphp', name: 'Laravel PHP', note: '' },
+            { id: 'postgresql', name: 'postgresql', note: '' },
+            { id: 'golang', name: 'Golang'},
+            { id: 'nestjs', name: 'Nestjs'}
+
+    ],
   },
   {
     id: 'ai-data',
     title: 'هوش مصنوعی و داده',
     summary: 'مدل‌ها و جریان‌های داده‌ای که هوشمندی را به دل محصول می‌آورند.',
-    items: [],
+    items: [
+            { id: 'python', name: 'Python'},
+            { id: 'numpy', name: 'numpy'},
+            { id: 'pandas', name: 'Pandas'}
+
+    ],
   },
   {
     id: 'mobile-web',
     title: 'وب و موبایل',
     summary: 'تجربه‌ای یکدست روی هر اندازه از صفحه و هر دستگاه.',
-    items: [],
+    items: [
+      { id: 'dart', name: 'Dart'},
+      { id: 'flutter', name: 'Flutter'}
+      
+    ],
   },
   {
     id: 'infrastructure',
     title: 'زیرساخت و ابزار توسعه',
     summary: 'استقرار، پایش و ابزارهایی که توسعه‌ی مداوم را ممکن می‌کنند.',
-    items: [],
+    items: [
+      { id: 'docker', name: 'Docker'},
+      { id: 'linux', name: 'Linux'},
+
+    ],
   },
 ];
 
