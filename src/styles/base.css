@@ -11,7 +11,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: var(--header-h);
+  scroll-padding-top: calc(var(--header-h) + 1.25rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -22,7 +22,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--c-bg-1);
+  background: var(--c-bg);
   color: var(--c-text);
   font-family: var(--font-sans);
   font-size: var(--fs-base);
@@ -78,9 +78,14 @@ textarea {
   color: inherit;
 }
 
+section[data-theme] {
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+
 ::selection {
-  background: rgba(84, 136, 255, 0.4);
-  color: #fff;
+  background: var(--c-accent);
+  color: var(--c-on-btn);
 }
 
 :focus-visible {
@@ -112,7 +117,7 @@ main:focus {
   padding: 0.7rem 1.1rem;
   border-radius: var(--radius);
   background: var(--c-text);
-  color: var(--c-ink);
+  color: var(--c-bg);
   text-decoration: none;
 }
 /* Fully clipped until focused (more robust than moving it off-screen). */
@@ -149,15 +154,31 @@ main:focus {
   transform: none;
 }
 
-/* One entrance moment: content is visible by default and only hidden after hydration if below the fold. */
+/* One entrance moment: content is visible by default and only hidden after
+   hydration if it starts below the fold, then revealed once on entry.
+   visibility (not only opacity) is removed while hidden so assistive tech and
+   contrast scans never measure half-revealed text. */
 .reveal {
   transition:
     opacity var(--dur-3) var(--ease) var(--reveal-delay, 0ms),
-    transform var(--dur-3) var(--ease) var(--reveal-delay, 0ms);
+    transform var(--dur-3) var(--ease-out) var(--reveal-delay, 0ms),
+    visibility 0s linear var(--reveal-delay, 0ms);
 }
 .reveal[data-reveal='hidden'] {
   opacity: 0;
-  transform: translateY(16px);
+  visibility: hidden;
+  transform: translateY(28px) scale(0.985);
+}
+
+/* Numerals used as editorial indices are decorative chrome, never data. */
+.index {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Monospaced-looking Latin chrome: the family stays the same, spacing does the work. */
+.mono {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -75,7 +75,7 @@ export function TeamCard({ member }: { member: TeamMember }) {
           <ul className="team-card__links" aria-label={teamUi.linksTitle}>
             {links.map((l) => (
               <li key={l.key}>
-                <a className="social-link" href={member.socials[l.key]} target="_blank" rel="noopener noreferrer">
+                <a className="team-card__social" href={member.socials[l.key]} target="_blank" rel="noopener noreferrer">
                   <Icon name={l.icon} size={18} />
                   <span className="sr-only">
                     {teamUi.socialLabels[l.key]} {member.nameFa}

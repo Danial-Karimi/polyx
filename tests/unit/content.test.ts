@@ -45,8 +45,16 @@ describe('process', () => {
 
 describe('team', () => {
   it('lists the three members with exact names, in order', () => {
-    expect(teamMembers.map((m) => m.name)).toEqual(['Danial Karimi', 'Mohammad Sadegh Tolaei', 'Abolfazl Sadeghian']);
-    expect(teamMembers.map((m) => m.nameFa)).toEqual(['دانیال کریمی', 'محمد صادق تولایی', 'ابوالفضل صادقیان']);
+    expect(teamMembers.map((m) => m.name)).toEqual([
+      'Danial Karimi',
+      'Mohammad Sadegh Tavalaie Fard',
+      'Abolfazl Sadeghian',
+    ]);
+    expect(teamMembers.map((m) => m.nameFa)).toEqual([
+      'دانیال کریمی',
+      'محمد صادق تولایی فرد',
+      'ابوالفضل صادقیان',
+    ]);
   });
   it('uses a two-letter monogram and https-only social links', () => {
     for (const m of teamMembers) {
@@ -83,7 +91,7 @@ describe('projects', () => {
 describe('technologies', () => {
   it('keeps the confirmed Next.js and React entries in the frontend layer', () => {
     const frontend = technologyCategories.find((c) => c.id === 'frontend');
-    expect(frontend?.items.map((i) => i.name)).toEqual(['Next.js', 'React']);
+    expect(frontend?.items.map((i) => i.name)).toEqual(['Next.js', 'React', 'Tailwind css']);
     expect(unique(technologyCategories.map((c) => c.id))).toBe(true);
   });
   it('only lists items that have an id and a name', () => {

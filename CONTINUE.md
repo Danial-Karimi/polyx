@@ -1,21 +1,29 @@
-# CONTINUE
+# CONTINUE — current state
 
-Resume instruction for the next session (do not restart; do not redo completed work):
+The NestJS-inspired visual redesign is complete and verified. Do not restart it.
 
-1. Read the complete original master prompt.
-2. Read `.agent/PROJECT_STATE.md`.
-3. Read `.agent/REQUIREMENTS_CHECKLIST.md`.
-4. Read this file and `TEST_REPORT.md`.
-5. Inspect the current project files.
-6. Continue from the first incomplete requirement below.
+## Verified in this workspace
 
-## Remaining work (all blocked in the previous session by no network access)
-1. `npm install`; commit the generated `package-lock.json`. If a dependency range fails to resolve, adjust `package.json`.
-2. `npm run lint`, `npm run typecheck`, `npm test`; fix what the real toolchain reports (see `TEST_REPORT.md` §7 for likely spots).
-3. `npm run build`; fix any Next-specific errors (metadata, `next/font/local`, `next/image`).
-4. `npx playwright install chromium && npm run test:e2e`; fix failures. The a11y spec (axe) has never run.
-5. Measure Lighthouse / Core Web Vitals on the production build; record real numbers.
-6. Review at least 320, 768, 1024, 1920 px visually (previously verified automatically only).
-7. Rewrite `TEST_REPORT.md` with actual results; update the checklist; rebuild `POLYX-website-deploy.zip` (exclude `node_modules`, `.next`, `.harness-out`, `.git`, `.env*` except `.env.example`).
+1. `npm install` — lockfile present.
+2. `npm run lint`, `npm run typecheck`, `npm test` (83 tests), `npm run build` — all pass.
+3. `npm run test:e2e` on the production build — 70 passed, 2 intentional skips.
+4. `node scripts/contrast.mjs` — 26/26 pairs meet WCAG 2.2 AA.
+5. Visual review at 1440, 1024, 768, 390 and 320 px.
 
-Do not mark the project complete until steps 1–4 pass.
+## Unchanged and locked by tests
+
+- Official logo files and font files (SHA-256 in `tests/unit/preservation.test.ts`).
+- All data in `src/content/` and the SEO implementation.
+- Existing interactions: navigation, mobile menu, service tabs, FAQ accordion, team carousel, contact form.
+
+## Open items for POLYX (not code work)
+
+- Set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CONTACT_EMAIL` before deploy.
+- Replace the reverse logo lockup with the brand designer's official file when supplied.
+- Add real projects with real screenshots (`src/content/projects.ts`).
+
+## Next steps if more work is requested
+
+- Change code, then run `npm run check` and `npm run build && npm run test:e2e`.
+- Playwright needs system libraries on a clean VM: `npx playwright install --with-deps chromium`.
+- Rebuild the deliverable ZIP after any change (exclude `node_modules`, `.next`, `.qa`, `test-results`).

@@ -9,12 +9,19 @@ export function Contact() {
   const copy = sections.contact;
   const socials = visibleSocialLinks(socialLinks);
   return (
-    <SectionContainer id="contact" tone="raised">
-      <div className="facet facet--lg contact">
+    <SectionContainer id="contact" tone="dark">
+      <div className="contact">
         <div className="contact__intro">
-          <SectionHeading id="contact" title={copy.title} description={copy.description} />
+          <SectionHeading
+            id="contact"
+            kicker="START A PROJECT"
+            title={copy.title}
+            description={copy.description}
+          />
           <div className="contact__email">
-            <Icon name="mail" size={20} />
+            <span className="contact__email-icon" aria-hidden="true">
+              <Icon name="mail" size={18} />
+            </span>
             <div>
               <p className="contact__email-title">{contactUi.emailAreaTitle}</p>
               {contact.email ? (
@@ -22,9 +29,7 @@ export function Contact() {
                   {contact.email}
                 </a>
               ) : (
-                <p className="contact__email-missing">
-                  {contactUi.emailMissing}
-                </p>
+                <p className="contact__email-missing">{contactUi.emailMissing}</p>
               )}
             </div>
           </div>
@@ -38,7 +43,9 @@ export function Contact() {
             </ul>
           ) : null}
         </div>
-        <ContactForm />
+        <div className="contact__form-wrap">
+          <ContactForm />
+        </div>
       </div>
     </SectionContainer>
   );

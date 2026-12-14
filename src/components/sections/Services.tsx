@@ -6,8 +6,14 @@ import { ServiceExplorer } from './ServiceExplorer';
 export function Services() {
   const copy = sections.services;
   return (
-    <SectionContainer id="services">
-      <SectionHeading id="services" title={copy.title} description={copy.description} />
+    <SectionContainer id="services" tone="dark">
+      <SectionHeading
+        id="services"
+        kicker="CAPABILITIES"
+        title={copy.title}
+        description={copy.description}
+        layout="split"
+      />
       <ServiceExplorer services={services} />
     </SectionContainer>
   );

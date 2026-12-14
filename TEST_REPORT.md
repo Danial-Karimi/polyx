@@ -1,95 +1,81 @@
-# TEST_REPORT
+# TEST REPORT — NestJS-inspired visual redesign
 
-Honest record of what was executed, what was not, and why. Nothing here is estimated or assumed.
+All results below come from commands that were actually executed in this workspace
+(Node 24.22.1, npm 11.19.1, Chromium 160 via Playwright).
 
-## 0. Headline
+## Commands and results
 
-| Item | Status |
+| Command | Result |
 |---|---|
-| `npm install` / `package-lock.json` | **Not executed.** The sandbox has no network access to the npm registry. There is no lockfile in this archive. |
-| `next build` (production build) | **Not executed.** Next.js could not be installed. |
-| ESLint, real `tsc`, Vitest, Playwright Test, axe-core | **Not executed.** None of these packages could be installed. |
-| Browser checks of the real components in Chromium | **Executed: 93/93 passed** (local harness, not Next.js; see §2). |
-| Contact form with a configured email | **Executed: 8/8 passed** (harness build with an address set). |
-| Pure-logic unit tests | **Executed: 37/37 passed**, under a minimal local runner, **not Vitest** (see §3). |
-| WCAG contrast of all token pairs | **Executed: 19/19 meet thresholds** (`scripts/contrast.mjs`). |
-| Type check of own code against permissive stubs | **Executed: exit 0** (limited; see §5). |
+| `npm install` | ok (lockfile committed) |
+| `npm run lint` | 0 warnings, 0 errors |
+| `npm run typecheck` | 0 errors |
+| `npm test` | **83 passed** (12 files) |
+| `npm run build` | ok; `/` static, First Load JS 119 kB |
+| `npm run test:e2e` (desktop + mobile projects) | **70 passed, 2 skipped** |
+| `node scripts/contrast.mjs` | 26/26 colour pairs ≥ WCAG 2.2 AA |
 
-The site is therefore **verified as rendered and interactive in a real browser, but not verified as a Next.js build.** Run `npm install && npm run check && npm run build && npm run test:e2e` before relying on it. Do not treat the archive name as proof of deployability.
+## Unit and component tests (83)
 
-## 1. Environment limitation (exact)
+- `content.test.ts` (16): navigation, services, process, team, FAQ (no numeric promises),
+  projects, technologies, contact/social/SEO copy, design tokens (no green, no undefined
+  custom property, no letter-spacing).
+- `preservation.test.ts` (21): SHA-256 of all five brand SVGs, both font copies, `og.png`,
+  `apple-icon.png`, `icon.svg`; the exact font loading in `layout.tsx`; full value
+  snapshots of team members, technology categories and items, services, process steps,
+  FAQ ids, navigation, section copy, hero copy, contact configuration and SEO copy; and
+  the metadata / JSON-LD / robots / sitemap wiring. All unchanged after this redesign.
+- `contact.test.ts` (14), `format-jsonld.test.ts` (7).
+- Component tests (25): Header, SitePage, Technology-free Projects, TeamCarousel,
+  ServiceExplorer, Accordion, ContactForm, configured contact.
 
-- Node 22.23.5, npm 10.9.9. `npm ping` to the registry failed (network disabled for the shell); allowed hosts did not include a working route for resolving packages.
-- Available locally: global `react`/`react-dom` 19.2.8, `typescript` 6.0.3, `playwright` 1.63 with Chromium, `esbuild`, `sharp`. Not available: `next`, `vitest`, `@playwright/test`, `@axe-core/playwright`, `eslint*`, `@types/react`, `jsdom`, `@testing-library/*`.
-- No repository was supplied, so the "inspect the existing repo" step was a no-op; the project was created from scratch. Dependency ranges in `package.json` (`next ^15.1.0`, `react ^19.0.0`, …) were chosen from knowledge, **not verified against the registry**.
+## End-to-end (Playwright, Chromium, production build)
 
-## 2. Browser harness (executed, 93/93)
+- `site.spec.ts`: structure, single H1, RTL, metadata, Open Graph, JSON-LD, robots.txt,
+  sitemap.xml, every in-page link, desktop/mobile navigation, FAQ, service tabs, carousel
+  (buttons, RTL keys, pager, swipe, no auto-rotation), contact form (no fake success),
+  reduced-motion visibility.
+- `responsive.spec.ts`: 320, 360, 375, 390, 430, 768, 1024, 1280, 1440, 1920 px — no
+  horizontal overflow, no clipped controls, every target ≥ 24 px; desktop/hamburger
+  switch; process is one row wide on desktop and five rows on mobile.
+- `a11y.spec.ts`: axe-core with WCAG 2.0/2.1/2.2 A+AA tags on the home page, with a
+  different FAQ item, service tab and team member open, in the form error state, and with
+  the mobile menu open — **0 violations**. Skip link is the first tab stop.
+- `redesign.spec.ts`: every stored team member, role and skill; every technology name in
+  stored order; every service, process step and FAQ question; hero headline and CTAs;
+  light/dark section rhythm and distinct surface colours; original logo file and local
+  font in use; keyboard focus ring and hover state.
 
-**What it is.** `scripts/harness/build.mjs` bundles the real `SitePage` and all components with esbuild (aliasing `next/image` to a plain `<img>`), renders them with `react-dom/server` (`renderToString`), serves the HTML plus the real CSS and the supplied Yekan Bakh woff2 over a local HTTP server, and hydrates with `hydrateRoot` in Chromium. `scripts/harness/verify.mjs` drives it with Playwright. `onRecoverableError` is routed to the console so hydration mismatches would be reported.
+Two skips are intentional (desktop-only and mobile-only halves of the same navigation
+test).
 
-**What it does not cover.** Anything Next-specific: `next/font` output, `<head>` metadata, `robots.txt`/`sitemap.xml` routes, `next/image` behaviour, the production bundle, route handling.
+## Visual review (screenshots taken in a real Chromium)
 
-| Group | Passed | Checks |
-|---|---|---|
-| responsive | 10/10 | No horizontal overflow at 320, 360, 375, 390, 430, 768, 1024, 1280, 1440, 1920 px (document width and per-element overflow outside clipping ancestors) |
-| console | 12/12 | No console errors or warnings (incl. hydration) at each of the 10 widths, during desktop interactions and the mobile flow |
-| a11y | 12/12 | Interactive targets ≥ 24 px (WCAG 2.2 AA 2.5.8) at each width; skip link first tab stop, visible on focus, reaches `#main` |
-| structure | 8/8 | 8 `<section>`s present, header and footer present, each section labelled by an existing heading, exactly one H1, no skipped heading levels, `lang=fa dir=rtl`, one `<main>` and labelled navs, no broken in-page anchors, all images have alt |
-| header | 1/1 | Desktop: hamburger hidden, inline nav visible |
-| typography | 1/1 | Yekan Bakh loaded; `font-synthesis: none` |
-| faq | 8/8 | Default-open item, click expand/collapse, collapsed height 0, ArrowDown/End focus movement, Space toggle, labelled regions |
-| services | 4/4 | One tabpanel visible, click switch, ArrowDown, Home |
-| carousel | 13/13 | Start state with inert/aria-hidden slides; next, previous, wrap-around; RTL ArrowLeft = next and ArrowRight = previous; pager and `aria-current`; mouse-drag swipe both ways; vertical drag ignored; no auto-rotation over 2 s; placeholders shown; touch-pointer swipe on mobile |
-| nav | 4/4 | Active link follows scroll; sliding indicator visible; link click lands under the fixed header; header fixed and gains scrolled state |
-| contact | 10/10 | Empty submit gives 4 errors, focus on first invalid field, `aria-invalid`/`aria-describedby`; errors update live; valid + no email: states destination missing and nothing sent; no success wording; content retained; copy button offered; no mailto link or social links when unset |
-| mobile-menu | 6/6 | Toggle state, open (main made inert), Escape closes and restores focus, link click closes and scrolls, body scroll unlocked |
-| process | 1/1 | All five steps reveal after real scrolling (390 px) |
-| motion | 2/2 | `prefers-reduced-motion`: no hidden reveal content; hero mark fully drawn |
-| no-js | 1/1 | Server HTML contains hero, 7 FAQ items, process steps (opaque) and 3 team slides with JavaScript disabled |
+Reviewed at 1440, 1024, 768, 390 and 320 px: hero, technologies, services, projects,
+process, team, FAQ, contact, footer, and the mobile menu.
 
-**Email-configured variant (8/8, `verify-email.mjs`):** mailto link in contact area and footer, no "not configured" text, submit offers a draft (not a save), status says a draft opened and nothing is sent yet, no success claim, content retained, page stays on site, no console errors. Opening the mail client itself could not be observed in headless Chromium; the `mailto:` URL is covered by the unit tests.
+The redesign replaces the previous editorial composition: floating rounded header, split
+hero with an editor-style window for the official symbol plus data-derived layer rows,
+a 12-column technology mosaic, a services file tree with a browser-window panel, a bento
+empty state for projects, a horizontal process timeline, a full-width team carousel card,
+card-stack FAQ and a single rounded contact panel.
 
-**Viewports.** Chromium only, emulated widths (heights 800/900). The 10 widths were checked automatically. Screenshots were **visually reviewed** at 1440 (hero and every section), 390 (hero, process, team) and 320 (contact, team); other widths were verified by the automated checks only. No real devices, no Firefox or Safari/WebKit.
+Fixed after visual review:
 
-## 3. Pure-logic unit tests (executed, 37/37, not under Vitest)
+- uppercase section kicker contrast on dark sections (now uses the link accent);
+- mobile-menu primary button flagged by axe while the menu faded in (opacity animation
+  removed from the sheet);
+- hero heading/word mask spacing and the below-the-fold hero index strip;
+- `تیم` link target width below 24 px at 320 px;
+- technology chips pushed to the card bottom, leaving a large empty gap;
+- team card skill/list columns at tablet width and carousel pager wrapping on mobile;
+- gaps in the horizontal process timeline between cards.
 
-`tests/unit/contact.test.ts` (14), `format-jsonld.test.ts` (7), `content.test.ts` (16) were run by `scripts/harness/run-pure-tests.mjs`, which bundles the real test files and substitutes a ~40-line `describe/it/expect` shim for `vitest` (matchers: `toBe`, `toEqual`, `toBeNull`, `toBeTruthy`, `toContain`, `toHaveLength`, `toBeGreaterThan`, `toBeLessThan`, `toMatch`, `.not`). They are written in Vitest syntax and should pass unchanged under Vitest, but that has **not been confirmed**.
+## Not verified
 
-They cover: contact validation, project-type allow-list, email/length rules, mailto construction, header-injection resistance, `no-destination` vs `draft` vs `invalid`, Persian digit conversion, JSON-LD (no invented facts; `<` escaping), navigation/service/process/team/FAQ/project/technology data integrity, exact team names, no numeric promises in FAQ, https-only links, no green-dominant token colour, no undefined CSS custom properties, no letter-spacing.
-
-## 4. Written but NOT executed
-
-| Suite | Definitions | Why not run |
-|---|---|---|
-| `tests/unit/components/*.test.tsx` (Vitest + Testing Library + jsdom): Accordion 3, ContactForm 4, Header 3, Projects 3, ServiceExplorer 2, SitePage 3, TeamCarousel 5, configured-contact 1 | 24 | `vitest`, `jsdom`, `@testing-library/*` not installable. Equivalent behaviour was checked in the real browser harness (§2), but these files themselves have never been run and may contain mistakes. |
-| `tests/e2e/site.spec.ts` (12), `responsive.spec.ts` (12 incl. a 10-width loop), `a11y.spec.ts` (5) on `desktop-chromium` and `mobile-chromium` projects | 29 per project | `@playwright/test`, `@axe-core/playwright` and a Next production server are unavailable. |
-
-The metadata, JSON-LD, `robots.txt`, `sitemap.xml` and axe assertions exist **only** in these unexecuted specs.
-
-## 5. Static analysis (limited)
-
-`tsc` 6.0.3 was run over `src/**` and `tests/unit/*.ts` with `strict` and `noUncheckedIndexedAccess`, using permissive stand-ins for third-party types (`react`, `next`, `next/image`, `next/font/local`, `vitest`) in `/home/claude/tscheck` (not shipped). Exit 0. This checks my own content contracts, imports/exports, `lib/` logic and prop types between my components. It does **not** check JSX attribute types, event types or Next's types, so real `npm run typecheck` may report issues (see §7). ESLint was not run.
-
-## 6. Defects found by this testing and fixed
-
-1. Footer links 23 px tall (below 24 px target size) → padding and min width added. 2. Section anchors landed ~136 px down because `scroll-padding-top` and `scroll-margin-top` stacked → removed one. 3. Hamburger visible on desktop because `.icon-btn` overrode `display: none` (found by visual review; assertion added). 4. Contact button read "بررسی و ذخیره‌ی پیام" ("review and save"), implying saving → now "بررسی پیام". 5. Latin names (`dir=ltr` on a block) mis-aligned in team and technology cards → wrapped in `<bdi>`. 6. Process outcomes misaligned across columns → flex column with auto margin. 7. Four identical dashed "empty" boxes in technologies → compact slots and one shared note. 8. Skip link made robustly clipped instead of translated off-screen. 9. `React.ReactNode` global namespace reference → explicit type import; HeroVisual CSS-variable typing made standard. 10. Harness-only issues (file:// root-relative assets; false-positive CSS-variable test for variables set inline from TSX) were corrected in the harness/test, not the site.
-
-## 7. Most likely first-run issues on a real install
-
-- `package.json` ranges unverified; `eslint-config-next` flat-config via `FlatCompat` should be checked against the installed major.
-- Strict React 19 types: `Button` prop-union narrowing, `IconButton` forwarding `ref` through `ComponentPropsWithRef`, `inert` attribute typing, ref callbacks in `ServiceExplorer`.
-- ESLint rules from `next/typescript` (unused destructured props in `Button`, which are consumed with `void`).
-- `next/font/local` option `adjustFontFallback: false` and the `fallback` list.
-- Vitest: jsdom lacks `inert`, `matchMedia`, `IntersectionObserver` (stubbed in `vitest.setup.ts`), `document.fonts` (guarded).
-- Core Web Vitals and Lighthouse have **not** been measured. LCP is expected to be the hero heading (text, font `swap`); this is a design intent, not a measurement.
-
-## 8. Reproducing the local checks
-
-```bash
-export ESBUILD_PATH=<path to esbuild> HARNESS_NODE_PATH=<dir containing react, react-dom> \
-       PLAYWRIGHT_PATH=<path to playwright> PLAYWRIGHT_BROWSERS_PATH=<browsers dir> NODE_PATH=$HARNESS_NODE_PATH
-node scripts/harness/build.mjs && node scripts/harness/verify.mjs          # 93 browser checks
-NEXT_PUBLIC_CONTACT_EMAIL=hello@polyx.example node scripts/harness/build.mjs && node scripts/harness/verify-email.mjs
-node scripts/harness/run-pure-tests.mjs                                    # 37 pure tests
-node scripts/contrast.mjs                                                  # 19 contrast pairs
-```
+- Playwright needs system libraries that this VM cannot install (no root). The suite was
+  run with those libraries downloaded and placed on `LD_LIBRARY_PATH`; on a normal machine
+  `npx playwright install --with-deps chromium` is enough.
+- No Firefox or Safari run, no real-device run, no Lighthouse run.
+- No deployment. `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CONTACT_EMAIL` are still empty, so
+  the form honestly reports that no destination is configured.

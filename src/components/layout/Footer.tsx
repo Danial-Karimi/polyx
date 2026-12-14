@@ -1,5 +1,6 @@
 import { brand, contact, headerCta, navigation, socialLinks } from '@/content';
 import { faYear } from '@/lib/format';
+import { Icon } from '@/components/ui/Icon';
 import { Logo } from '@/components/ui/Logo';
 import { SocialLink, visibleSocialLinks } from '@/components/ui/SocialLink';
 import { PageContainer } from './PageContainer';
@@ -58,6 +59,10 @@ export function Footer() {
           <p>
             © {faYear()} {brand.name}. همه‌ی حقوق محفوظ است.
           </p>
+          <a className="site-footer__top" href="#top">
+            <span>بازگشت به بالا</span>
+            <Icon name="arrow-down" size={16} />
+          </a>
         </div>
       </PageContainer>
     </footer>

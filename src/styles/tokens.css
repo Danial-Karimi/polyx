@@ -1,64 +1,105 @@
-/* POLYX design tokens. Every colour, size and motion value used by the site is defined here. */
+/* POLYX design tokens.
+   Two themes share one contract: components only read semantic variables, and a
+   section switches theme by setting data-theme. Nothing here carries brand data. */
 :root {
   color-scheme: dark;
 
-  /* Colour: backgrounds and surfaces */
-  --c-bg-1: #080d18;
-  --c-bg-2: #0d1422;
-  --c-surface: #121d30;
-  --c-surface-2: #192740;
+  /* ---------- Theme: deep (default) ---------- */
+  --c-bg: #080d18;
+  --c-bg-2: #0b1322;
+  --c-panel: #0f1a2c;
+  --c-panel-2: #16243a;
 
-  /* Colour: text (contrast measured against --c-bg-1 / --c-surface) */
-  --c-text: #f3f6fc;
-  --c-text-2: #a7b5cc; /* 9.4:1 on bg-1, 8.1:1 on surface */
-  --c-text-3: #8091ad; /* 6.1:1 on bg-1, 5.3:1 on surface; secondary notes only */
-  --c-ink: #060b16; /* text on accent fills: 5.9:1 */
+  --c-text: #f2f6fd;
+  --c-text-2: #b8c5db;
+  --c-text-3: #93a2bb;
 
-  /* Colour: accents. Blue leads; violet is a quiet supporting tone. No green. */
-  --c-accent: #5488ff;
-  --c-accent-hover: #6e9cff;
-  --c-accent-2: #76b7ff;
-  --c-violet: #918dff;
-  --c-danger: #ff9bad;
-  --c-focus: #a9ccff;
+  --c-line: rgba(255, 255, 255, 0.1);
+  --c-line-2: rgba(255, 255, 255, 0.2);
+  --c-tint: rgba(255, 255, 255, 0.04);
+  --c-tint-2: rgba(255, 255, 255, 0.08);
 
-  /* Colour: lines and fills */
-  --c-border: rgba(255, 255, 255, 0.09);
-  --c-border-strong: rgba(255, 255, 255, 0.16);
-  --c-fill-subtle: rgba(255, 255, 255, 0.035);
-  --c-grid: rgba(118, 183, 255, 0.08);
+  --c-accent: #356df3;
+  --c-accent-link: #a9c5ff;
+  --c-accent-soft: rgba(53, 109, 243, 0.18);
+  --c-btn: #2a5ce0;
+  --c-btn-hover: #2450c8;
+  --c-on-btn: #ffffff;
+  --c-focus: #a9c5ff;
+  --c-danger: #ffb4c1;
+  --c-grid: rgba(140, 176, 255, 0.13);
+  --c-shadow: 0 30px 70px -44px rgba(0, 0, 0, 0.9);
 
-  /* Typography. Yekan Bakh ships in one weight (400): hierarchy comes from size, colour and space. */
+  /* ---------- Typography ----------
+     Yekan Bakh Regular is the only weight: hierarchy comes from size,
+     colour, line-height and space. Never letter-space Persian text. */
   --font-sans: var(--font-yekan), Tahoma, 'Segoe UI', system-ui, sans-serif;
   --fs-xs: 0.8125rem;
   --fs-sm: 0.9375rem;
   --fs-base: 1.0625rem;
-  --fs-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
-  --fs-xl: clamp(1.3125rem, 1.15rem + 0.7vw, 1.625rem);
-  --fs-2xl: clamp(1.75rem, 1.3rem + 1.9vw, 2.875rem);
-  --fs-3xl: clamp(2.0625rem, 1.3rem + 3.4vw, 4.25rem);
-  --lh-body: 1.95;
-  --lh-snug: 1.6;
-  --lh-title: 1.4;
-  --lh-display: 1.32;
+  --fs-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.375rem);
+  --fs-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --fs-2xl: clamp(1.875rem, 1.4rem + 2vw, 3.125rem);
+  --fs-3xl: clamp(2.125rem, 1.35rem + 3.4vw, 4.25rem);
+  --fs-display: clamp(2.375rem, 1.3rem + 4.2vw, 4.75rem);
+  --lh-body: 1.9;
+  --lh-snug: 1.55;
+  --lh-title: 1.35;
+  --lh-display: 1.24;
 
-  /* Layout */
-  --container: 77.5rem;
-  --gutter: clamp(1.25rem, 0.6rem + 3vw, 2.5rem);
-  --section-y: clamp(4.5rem, 2.4rem + 7vw, 9rem);
-  --header-h: 4.25rem;
+  /* ---------- Layout ---------- */
+  --container: 80rem;
+  --gutter: clamp(1.25rem, 0.5rem + 3.2vw, 3rem);
+  --section-y: clamp(4.5rem, 2.2rem + 7vw, 8.5rem);
+  --header-h: 4.75rem;
 
-  /* Shape: the 45° cut from the POLYX mark */
-  --cut-s: 10px;
-  --cut-m: 18px;
-  --cut-l: 32px;
-  --radius: 0.5rem;
+  /* ---------- Shape: soft rounded panels, the NestJS-like surface language ---------- */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --radius: 10px;
+  --radius-pill: 999px;
 
-  /* Motion */
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
   --dur-1: 160ms;
   --dur-2: 320ms;
-  --dur-3: 640ms;
+  --dur-3: 620ms;
+  --dur-4: 900ms;
+}
+
+/* Paper theme: light surfaces for information-heavy sections. */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --c-bg: #f4f7fc;
+  --c-bg-2: #ffffff;
+  --c-panel: #ffffff;
+  --c-panel-2: #eef3fb;
+
+  --c-text: #0a1220;
+  --c-text-2: #46536a;
+  --c-text-3: #5d6b82;
+
+  --c-line: rgba(10, 18, 32, 0.12);
+  --c-line-2: rgba(10, 18, 32, 0.24);
+  --c-tint: rgba(10, 24, 48, 0.03);
+  --c-tint-2: rgba(10, 24, 48, 0.06);
+
+  --c-accent: #2457d6;
+  --c-accent-link: #1e4fd0;
+  --c-accent-soft: rgba(36, 87, 214, 0.1);
+  --c-btn: #1e4fd0;
+  --c-btn-hover: #1640ac;
+  --c-on-btn: #ffffff;
+  --c-focus: #1e4fd0;
+  --c-danger: #b3263c;
+  --c-grid: rgba(36, 87, 214, 0.1);
+  --c-shadow: 0 28px 60px -40px rgba(16, 34, 71, 0.4);
 }
 
 :root[dir='rtl'] {

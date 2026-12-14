@@ -8,8 +8,14 @@ import type { Project } from '@/types/content';
 export function Projects({ items = projects }: { items?: Project[] }) {
   const copy = sections.projects;
   return (
-    <SectionContainer id="projects" tone="raised">
-      <SectionHeading id="projects" title={copy.title} description={copy.description} />
+    <SectionContainer id="projects" tone="light" className="section--paper">
+      <SectionHeading
+        id="projects"
+        kicker="SELECTED WORK"
+        title={copy.title}
+        description={copy.description}
+        layout="split"
+      />
       {items.length === 0 ? (
         <ProjectsEmptyState />
       ) : (

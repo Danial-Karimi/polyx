@@ -8,7 +8,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
   return (
     <article className="facet project-card" data-featured={project.featured ? 'true' : undefined}>
-      <ProjectVisual thumbnail={project.thumbnail} placeholder={!project.thumbnail} label={project.thumbnail ? undefined : projectsUi.slotLabel} />
+      <ProjectVisual thumbnail={project.thumbnail} placeholder={!project.thumbnail} />
       <div className="project-card__body">
         <div className="project-card__meta">
           <Badge tone="accent">{projectsUi.statusLabels[project.status]}</Badge>

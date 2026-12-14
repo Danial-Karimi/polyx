@@ -66,9 +66,13 @@ test.describe('navigation', () => {
     await expect(page.locator('.site-header__toggle')).toBeHidden();
     await page.getByRole('navigation', { name: 'ناوبری اصلی' }).getByRole('link', { name: 'خدمات' }).click();
     await expect(page.locator('.site-nav__link[aria-current="location"]')).toHaveText('خدمات');
-    const top = await page.locator('#services').evaluate((el) => el.getBoundingClientRect().top);
-    expect(top).toBeGreaterThanOrEqual(-2);
-    expect(top).toBeLessThan(120);
+    // In-page navigation is smooth, so poll until the scroll settles.
+    await expect
+      .poll(() => page.locator('#services').evaluate((el) => el.getBoundingClientRect().top))
+      .toBeGreaterThanOrEqual(-2);
+    await expect
+      .poll(() => page.locator('#services').evaluate((el) => el.getBoundingClientRect().top))
+      .toBeLessThan(120);
     await expect(page.locator('.site-header')).toHaveAttribute('data-scrolled', 'true');
   });
 

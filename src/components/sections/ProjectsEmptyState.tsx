@@ -18,10 +18,13 @@ export function ProjectsEmptyState() {
         </div>
       </div>
       <div className="projects-empty__message">
+        <p className="projects-empty__kicker" aria-hidden="true">
+          {'// next case study'}
+        </p>
         <h3 className="projects-empty__title">{projectsUi.emptyTitle}</h3>
         <p className="projects-empty__text">{projectsUi.emptyBody}</p>
         <p className="projects-empty__hint">{projectsUi.slotHint}</p>
-        <Button href={projectsUi.cta.href} icon="arrow-end">
+        <Button href={projectsUi.cta.href} icon="arrow-end" size="lg">
           {projectsUi.cta.label}
         </Button>
       </div>

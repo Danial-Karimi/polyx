@@ -6,14 +6,20 @@ interface SectionContainerProps {
   id: string;
   /** id of the element that labels the section (usually the h2). Defaults to `${id}-title`. */
   labelledBy?: string;
-  tone?: 'base' | 'raised';
+  /** Light or dark surface; the section sets data-theme so all inner tokens follow. */
+  tone?: 'light' | 'dark';
   className?: string;
   children: ReactNode;
 }
 
-export function SectionContainer({ id, labelledBy, tone = 'base', className, children }: SectionContainerProps) {
+export function SectionContainer({ id, labelledBy, tone = 'dark', className, children }: SectionContainerProps) {
   return (
-    <section id={id} aria-labelledby={labelledBy ?? `${id}-title`} className={cn('section', `section--${tone}`, className)}>
+    <section
+      id={id}
+      data-theme={tone}
+      aria-labelledby={labelledBy ?? `${id}-title`}
+      className={cn('section', `section--${tone}`, className)}
+    >
       <PageContainer>{children}</PageContainer>
     </section>
   );

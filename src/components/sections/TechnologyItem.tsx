@@ -5,7 +5,7 @@ export function TechnologyItem({ item }: { item: Item }) {
   return (
     <li className="tech-item">
       <span className="tech-item__icon" aria-hidden="true">
-        {item.icon ? <Icon name={item.icon} size={26} /> : <span className="tech-item__dot" />}
+        {item.icon ? <Icon name={item.icon} size={20} /> : <span className="tech-item__dot" />}
       </span>
       <span className="tech-item__text">
         <span className="tech-item__name">

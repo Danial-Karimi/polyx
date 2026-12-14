@@ -9,11 +9,17 @@ export function Technologies() {
     (c) => showEmptyTechnologyCategories || c.items.length > 0,
   );
   return (
-    <SectionContainer id="technologies" tone="raised">
-      <SectionHeading id="technologies" title={copy.title} description={copy.description} />
+    <SectionContainer id="technologies" tone="light">
+      <SectionHeading
+        id="technologies"
+        kicker="ECOSYSTEM"
+        title={copy.title}
+        description={copy.description}
+        layout="split"
+      />
       <div className="tech-grid">
-        {categories.map((category) => (
-          <TechnologyCategory key={category.id} category={category} className={`tech-grid__cell tech-grid__cell--${category.id}`} />
+        {categories.map((category, index) => (
+          <TechnologyCategory key={category.id} category={category} index={index + 1} />
         ))}
       </div>
       {categories.some((c) => c.items.length === 0) ? <p className="tech-note">{emptyCategoryLabel}</p> : null}

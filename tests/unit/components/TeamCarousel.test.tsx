@@ -6,6 +6,7 @@ import { teamMembers } from '@/content';
 
 const track = (c: HTMLElement) => c.querySelector<HTMLElement>('.carousel__track')!;
 const live = (c: HTMLElement) => c.querySelector('[aria-live]')!.textContent ?? '';
+const activeSlide = (c: HTMLElement) => c.querySelector<HTMLElement>('.carousel__slide:not([inert])')!;
 
 function setup() {
   const user = userEvent.setup();
@@ -54,9 +55,23 @@ describe('TeamCarousel', () => {
     expect(screen.getByRole('button', { name: /ابوالفضل صادقیان/ })).toHaveAttribute('aria-current', 'true');
   });
 
-  it('shows editable placeholders instead of invented details', () => {
+  it('shows placeholders only for the fields the team has not supplied', () => {
     const { container } = setup();
-    expect(container.querySelectorAll('.carousel__slide:not([inert]) [data-placeholder="true"]').length).toBeGreaterThan(1);
-    expect(container.querySelector('.team-card__links')).toBeNull();
+    const slide = activeSlide(container);
+    // Every member now has a role and skills; the biography is still pending.
+    expect(slide.querySelector('.team-card__role')?.getAttribute('data-placeholder')).toBeNull();
+    expect(slide.querySelector('.team-card__bio')?.getAttribute('data-placeholder')).toBe('true');
+    expect(slide.querySelectorAll('[data-placeholder="true"]').length).toBeGreaterThan(0);
+  });
+
+  it('renders exactly the social links each member has configured', () => {
+    const { container } = setup();
+    const [first, second, third] = teamMembers;
+    const slides = container.querySelectorAll('.carousel__slide');
+    const linksIn = (i: number) => slides[i]!.querySelectorAll('.team-card__social').length;
+    expect(linksIn(0)).toBe(Object.keys(first!.socials).length);
+    expect(linksIn(1)).toBe(Object.keys(second!.socials).length);
+    expect(linksIn(2)).toBe(Object.keys(third!.socials).length);
+    expect(slides[0]!.querySelector('.team-card__social')).toHaveAttribute('href', 'https://github.com/danial-karimi');
   });
 });

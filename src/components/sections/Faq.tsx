@@ -6,9 +6,11 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 export function Faq() {
   const copy = sections.faq;
   return (
-    <SectionContainer id="faq">
+    <SectionContainer id="faq" tone="light" className="section--paper">
       <div className="faq">
-        <SectionHeading id="faq" title={copy.title} description={copy.description} layout="split" />
+        <div className="faq__intro">
+          <SectionHeading id="faq" kicker="QUESTIONS" title={copy.title} description={copy.description} />
+        </div>
         <Accordion
           items={faqs.map((f) => ({ id: f.id, title: f.question, content: <p>{f.answer}</p> }))}
           defaultOpen={faqs[0] ? [faqs[0].id] : []}
