@@ -1,61 +1,59 @@
-/* POLYX design tokens — "emerald obsidian" visual system.
-   Near-black layered surfaces, thin luminous borders, emerald accent and soft glow.
-   Components only read semantic variables; a section can raise its surface with data-theme. */
+/* POLYX design tokens — "DataCore blue" visual system.
+   Deep navy glass surfaces, thin luminous blue borders, electric-blue accent and soft glow.
+   The page sits inside a rounded dark panel on a light-blue backdrop. */
 :root {
   color-scheme: dark;
 
-  /* ---------- Surfaces (default: deep) ---------- */
-  --c-bg: #08090a;
-  --c-bg-2: #0c0e0f;
-  --c-panel: #121415;
-  --c-panel-2: #171a1b;
+  /* ---------- Surfaces (default: deep navy) ---------- */
+  --c-bg: #050b16;
+  --c-bg-2: #071121;
+  --c-panel: #0b1729;
+  --c-panel-2: #10213b;
 
-  --c-text: #f3f6f5;
-  --c-text-2: #b2bcb8;
-  --c-text-3: #8d9893;
+  --c-text: #eef4ff;
+  --c-text-2: #a9bbd6;
+  --c-text-3: #7d92b3;
 
-  --c-line: rgba(255, 255, 255, 0.08);
-  --c-line-2: rgba(255, 255, 255, 0.16);
-  --c-tint: rgba(255, 255, 255, 0.035);
-  --c-tint-2: rgba(255, 255, 255, 0.07);
+  --c-line: rgba(120, 165, 255, 0.14);
+  --c-line-2: rgba(120, 165, 255, 0.26);
+  --c-tint: rgba(120, 165, 255, 0.06);
+  --c-tint-2: rgba(120, 165, 255, 0.11);
 
-  --c-accent: #2fce93;
-  --c-accent-link: #63e6b4;
-  --c-accent-soft: rgba(47, 206, 147, 0.14);
-  --c-accent-glow: rgba(47, 206, 147, 0.3);
-  --c-btn: #f2f4f3;
-  --c-btn-hover: #ffffff;
-  --c-on-btn: #0a0c0b;
-  --c-focus: #63e6b4;
-  --c-danger: #ff9aa8;
-  --c-grid: rgba(255, 255, 255, 0.045);
+  --c-accent: #2f80ff;
+  --c-accent-link: #7cb8ff;
+  --c-accent-soft: rgba(47, 128, 255, 0.16);
+  --c-accent-glow: rgba(47, 128, 255, 0.45);
+  --c-btn: #1a5fe0;
+  --c-btn-hover: #1f6ef0;
+  --c-on-btn: #ffffff;
+  --c-focus: #7cb8ff;
+  --c-danger: #ff8fa3;
+  --c-grid: rgba(120, 165, 255, 0.06);
   --c-shadow: 0 30px 80px -48px rgba(0, 0, 0, 0.95);
-  --c-shadow-glow: 0 0 0 1px rgba(47, 206, 147, 0.25), 0 24px 70px -30px rgba(47, 206, 147, 0.35);
+  --c-shadow-glow: 0 0 0 1px rgba(47, 128, 255, 0.3), 0 24px 70px -30px rgba(47, 128, 255, 0.5);
 
-  /* ---------- Typography ----------
-     Yekan Bakh Regular is the only weight: hierarchy comes from size,
-     colour, line-height and space. Never letter-space Persian text. */
+  /* ---------- Typography ----------\n     Yekan Bakh Regular is the only weight: hierarchy comes from size,\n     colour, line-height and space. Never letter-space Persian text. */
   --font-sans: var(--font-yekan), Tahoma, 'Segoe UI', system-ui, sans-serif;
   --fs-xs: 0.8125rem;
   --fs-sm: 0.9375rem;
   --fs-base: 1.0625rem;
   --fs-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.375rem);
   --fs-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
-  --fs-2xl: clamp(1.875rem, 1.4rem + 2vw, 3.125rem);
+  --fs-2xl: clamp(1.875rem, 1.4rem + 2vw, 3.25rem);
   --fs-3xl: clamp(2.125rem, 1.35rem + 3.4vw, 4.25rem);
-  --fs-display: clamp(2.375rem, 1.3rem + 4.2vw, 4.5rem);
+  --fs-display: clamp(2.375rem, 1.3rem + 4.2vw, 4.75rem);
   --lh-body: 1.9;
   --lh-snug: 1.55;
   --lh-title: 1.35;
-  --lh-display: 1.24;
+  --lh-display: 1.22;
 
   /* ---------- Layout ---------- */
-  --container: 80rem;
+  --container: 76rem;
   --gutter: clamp(1.25rem, 0.5rem + 3.2vw, 3rem);
-  --section-y: clamp(4.5rem, 2.2rem + 7vw, 8.5rem);
+  --section-y: clamp(4.25rem, 2.2rem + 6vw, 7.5rem);
   --header-h: 4.75rem;
 
-  /* ---------- Shape: soft rounded panels ---------- */
+  /* ---------- Shape ---------- */
   --r-xs: 10px;
   --r-sm: 14px;
   --r-md: 18px;
@@ -74,36 +72,36 @@
   --dur-4: 900ms;
 }
 
-/* Raised dark surface: a slightly lifted layer for rhythm between sections. */
+/* Raised surface: a slightly lifted navy layer for rhythm between sections. */
 [data-theme='light'] {
   color-scheme: dark;
 
-  --c-bg: #0b0d0e;
-  --c-bg-2: #111415;
-  --c-panel: #171b1c;
-  --c-panel-2: #1d2223;
+  --c-bg: #07101f;
+  --c-bg-2: #0a1528;
+  --c-panel: #0d1c33;
+  --c-panel-2: #132642;
 
-  --c-text: #f4f7f6;
-  --c-text-2: #b7c1bd;
-  --c-text-3: #8f9a95;
+  --c-text: #f0f6ff;
+  --c-text-2: #adc0dc;
+  --c-text-3: #8095b6;
 
-  --c-line: rgba(255, 255, 255, 0.09);
-  --c-line-2: rgba(255, 255, 255, 0.17);
-  --c-tint: rgba(255, 255, 255, 0.04);
-  --c-tint-2: rgba(255, 255, 255, 0.08);
+  --c-line: rgba(125, 170, 255, 0.16);
+  --c-line-2: rgba(125, 170, 255, 0.28);
+  --c-tint: rgba(125, 170, 255, 0.07);
+  --c-tint-2: rgba(125, 170, 255, 0.12);
 
-  --c-accent: #34d69a;
-  --c-accent-link: #6ee8ba;
-  --c-accent-soft: rgba(52, 214, 154, 0.14);
-  --c-accent-glow: rgba(52, 214, 154, 0.3);
-  --c-btn: #f4f6f5;
-  --c-btn-hover: #ffffff;
-  --c-on-btn: #0a0c0b;
-  --c-focus: #6ee8ba;
-  --c-danger: #ff9aa8;
-  --c-grid: rgba(255, 255, 255, 0.05);
+  --c-accent: #3b8dff;
+  --c-accent-link: #8cc3ff;
+  --c-accent-soft: rgba(59, 141, 255, 0.17);
+  --c-accent-glow: rgba(59, 141, 255, 0.46);
+  --c-btn: #1f6ef0;
+  --c-btn-hover: #2f80ff;
+  --c-on-btn: #ffffff;
+  --c-focus: #8cc3ff;
+  --c-danger: #ff9aac;
+  --c-grid: rgba(125, 170, 255, 0.07);
   --c-shadow: 0 30px 80px -46px rgba(0, 0, 0, 0.95);
-  --c-shadow-glow: 0 0 0 1px rgba(52, 214, 154, 0.25), 0 24px 70px -30px rgba(52, 214, 154, 0.35);
+  --c-shadow-glow: 0 0 0 1px rgba(59, 141, 255, 0.3), 0 24px 70px -30px rgba(59, 141, 255, 0.5);
 }
 
 :root[dir='rtl'] {

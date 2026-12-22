@@ -8,6 +8,7 @@ import '@/styles/base.css';
 import '@/styles/layout.css';
 import '@/styles/ui.css';
 import '@/styles/sections.css';
+import '@/styles/datacore.css';
 
 const yekanBakh = localFont({
   src: './fonts/YekanBakh-Regular.woff2',
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#08090A',
+  themeColor: '#050B16',
   colorScheme: 'dark',
 };
 

@@ -149,7 +149,7 @@
   line-height: 1.9;
 }
 .badge--accent {
-  border-color: rgba(47, 206, 147, 0.35);
+  border-color: rgba(47, 128, 255, 0.35);
   background: var(--c-accent-soft);
   color: var(--c-accent-link);
 }
@@ -320,7 +320,7 @@
   border-color: var(--c-line-2);
 }
 .accordion__item[data-open='true'] {
-  border-color: rgba(47, 206, 147, 0.4);
+  border-color: rgba(47, 128, 255, 0.4);
   box-shadow: var(--c-shadow-glow);
 }
 .accordion__heading {

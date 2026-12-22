@@ -89,6 +89,6 @@ test.describe('the visual system is applied', () => {
     const outline = await tab.evaluate((el) => getComputedStyle(el).outlineWidth);
     expect(outline).not.toBe('0px');
     await page.locator('.tech-item').first().hover();
-    await expect(page.locator('.tech-item').first()).toHaveCSS('border-top-color', 'rgb(47, 206, 147)');
+    await expect(page.locator('.tech-item').first()).toHaveCSS('border-top-color', 'rgb(47, 128, 255)');
   });
 });

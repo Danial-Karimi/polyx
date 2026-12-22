@@ -118,12 +118,12 @@ describe('design tokens', () => {
   const css = readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => readFileSync(path.join(dir, f), 'utf8'));
   const all = css.join('\n');
 
-  it('defines the emerald accent and the deep dark surfaces in tokens', () => {
+  it('defines the blue accent and the deep navy surfaces in tokens', () => {
     const tokens = readFileSync(path.join(dir, 'tokens.css'), 'utf8');
     const hexes = tokens.match(/#[0-9a-fA-F]{6}\b/g) ?? [];
     expect(hexes.length).toBeGreaterThan(10);
-    expect(tokens).toContain('--c-accent: #2fce93');
-    expect(tokens).toContain('--c-bg: #08090a');
+    expect(tokens).toContain('--c-accent: #2f80ff');
+    expect(tokens).toContain('--c-bg: #050b16');
   });
 
   it('never uses a CSS custom property that is not defined somewhere', () => {

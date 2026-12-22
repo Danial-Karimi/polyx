@@ -6,16 +6,16 @@ const lum = (h) => { const [r, g, b] = hex(h).map(lin); return 0.2126 * r + 0.71
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
 const dark = {
-  bg: '#08090A', panel: '#121415',
-  text: '#F3F6F5', text2: '#B2BCB8', text3: '#8D9893',
-  onBtn: '#0A0C0B', btn: '#F2F4F3', btnHover: '#FFFFFF',
-  accentLink: '#63E6B4', danger: '#FF9AA8', focus: '#63E6B4', accent: '#2FCE93',
+  bg: '#050B16', panel: '#0B1729',
+  text: '#EEF4FF', text2: '#A9BBD6', text3: '#7D92B3',
+  onBtn: '#FFFFFF', btn: '#1A5FE0', btnHover: '#1F6EF0',
+  accentLink: '#7CB8FF', danger: '#FF8FA3', focus: '#7CB8FF', accent: '#2F80FF',
 };
 const light = {
-  bg: '#0B0D0E', panel: '#171B1C',
-  text: '#F4F7F6', text2: '#B7C1BD', text3: '#8F9A95',
-  onBtn: '#0A0C0B', btn: '#F4F6F5', btnHover: '#FFFFFF',
-  accentLink: '#6EE8BA', danger: '#FF9AA8', focus: '#6EE8BA', accent: '#34D69A',
+  bg: '#07101F', panel: '#0D1C33',
+  text: '#F0F6FF', text2: '#ADC0DC', text3: '#8095B6',
+  onBtn: '#FFFFFF', btn: '#1A5FE0', btnHover: '#1F6EF0',
+  accentLink: '#8CC3FF', danger: '#FF9AAC', focus: '#8CC3FF', accent: '#3B8DFF',
 };
 const themes = [['dark', dark], ['raised', light]];
 

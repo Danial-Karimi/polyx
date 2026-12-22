@@ -52,5 +52,5 @@ export const hero = {
   secondaryCta: { label: 'مشاهده‌ی پروژه‌ها', href: '#projects' },
   scrollHint: { label: 'فناوری‌های ما', href: '#technologies' },
   visualLabel:
-    'کنسول مهندسی POLYX؛ کارت‌های آماری، نمودار شماتیک مسیر محصول و لایه‌های فناوری',
+    'کارت‌های شیشه‌ای POLYX؛ مسیر ساخت محصول، کره‌ی هوش مصنوعی، نمودار رشد، کیفیت و امنیت و اعضای تیم مهندسی',
 } as const;

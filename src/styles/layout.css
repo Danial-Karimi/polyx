@@ -53,7 +53,7 @@
   padding-inline: 0.85rem;
   border: 1px solid var(--c-line);
   border-radius: var(--radius-pill);
-  background: rgba(12, 14, 15, 0.78);
+  background: rgba(6, 13, 25, 0.78);
   box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.9);
   transition:
     background-color var(--dur-2) var(--ease),
@@ -68,7 +68,7 @@
 }
 .site-header[data-scrolled='true'] .site-header__bar,
 .site-header[data-open='true'] .site-header__bar {
-  background: rgba(12, 14, 15, 0.94);
+  background: rgba(6, 13, 25, 0.94);
   border-color: var(--c-line-2);
   box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.95);
 }
@@ -124,9 +124,9 @@
   top: 50%;
   height: 2.35rem;
   translate: 0 -50%;
-  border: 1px solid rgba(47, 206, 147, 0.28);
+  border: 1px solid rgba(47, 128, 255, 0.28);
   border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, rgba(47, 206, 147, 0.18), rgba(47, 206, 147, 0.06));
+  background: linear-gradient(90deg, rgba(47, 128, 255, 0.18), rgba(47, 128, 255, 0.06));
   opacity: 0;
   pointer-events: none;
   transition:
@@ -175,7 +175,7 @@
   border: 1px solid var(--c-line);
   border-radius: var(--r-xl);
   background:
-    radial-gradient(80% 50% at 50% 0%, rgba(47, 206, 147, 0.14), transparent 70%),
+    radial-gradient(80% 50% at 50% 0%, rgba(47, 128, 255, 0.14), transparent 70%),
     rgba(10, 12, 13, 0.985);
   animation: menu-in var(--dur-2) var(--ease) both;
 }
