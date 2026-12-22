@@ -1,34 +1,36 @@
-/* POLYX design tokens.
-   Two themes share one contract: components only read semantic variables, and a
-   section switches theme by setting data-theme. Nothing here carries brand data. */
+/* POLYX design tokens — "emerald obsidian" visual system.
+   Near-black layered surfaces, thin luminous borders, emerald accent and soft glow.
+   Components only read semantic variables; a section can raise its surface with data-theme. */
 :root {
   color-scheme: dark;
 
-  /* ---------- Theme: deep (default) ---------- */
-  --c-bg: #080d18;
-  --c-bg-2: #0b1322;
-  --c-panel: #0f1a2c;
-  --c-panel-2: #16243a;
+  /* ---------- Surfaces (default: deep) ---------- */
+  --c-bg: #08090a;
+  --c-bg-2: #0c0e0f;
+  --c-panel: #121415;
+  --c-panel-2: #171a1b;
 
-  --c-text: #f2f6fd;
-  --c-text-2: #b8c5db;
-  --c-text-3: #93a2bb;
+  --c-text: #f3f6f5;
+  --c-text-2: #b2bcb8;
+  --c-text-3: #8d9893;
 
-  --c-line: rgba(255, 255, 255, 0.1);
-  --c-line-2: rgba(255, 255, 255, 0.2);
-  --c-tint: rgba(255, 255, 255, 0.04);
-  --c-tint-2: rgba(255, 255, 255, 0.08);
+  --c-line: rgba(255, 255, 255, 0.08);
+  --c-line-2: rgba(255, 255, 255, 0.16);
+  --c-tint: rgba(255, 255, 255, 0.035);
+  --c-tint-2: rgba(255, 255, 255, 0.07);
 
-  --c-accent: #356df3;
-  --c-accent-link: #a9c5ff;
-  --c-accent-soft: rgba(53, 109, 243, 0.18);
-  --c-btn: #2a5ce0;
-  --c-btn-hover: #2450c8;
-  --c-on-btn: #ffffff;
-  --c-focus: #a9c5ff;
-  --c-danger: #ffb4c1;
-  --c-grid: rgba(140, 176, 255, 0.13);
-  --c-shadow: 0 30px 70px -44px rgba(0, 0, 0, 0.9);
+  --c-accent: #2fce93;
+  --c-accent-link: #63e6b4;
+  --c-accent-soft: rgba(47, 206, 147, 0.14);
+  --c-accent-glow: rgba(47, 206, 147, 0.3);
+  --c-btn: #f2f4f3;
+  --c-btn-hover: #ffffff;
+  --c-on-btn: #0a0c0b;
+  --c-focus: #63e6b4;
+  --c-danger: #ff9aa8;
+  --c-grid: rgba(255, 255, 255, 0.045);
+  --c-shadow: 0 30px 80px -48px rgba(0, 0, 0, 0.95);
+  --c-shadow-glow: 0 0 0 1px rgba(47, 206, 147, 0.25), 0 24px 70px -30px rgba(47, 206, 147, 0.35);
 
   /* ---------- Typography ----------
      Yekan Bakh Regular is the only weight: hierarchy comes from size,
@@ -41,7 +43,7 @@
   --fs-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
   --fs-2xl: clamp(1.875rem, 1.4rem + 2vw, 3.125rem);
   --fs-3xl: clamp(2.125rem, 1.35rem + 3.4vw, 4.25rem);
-  --fs-display: clamp(2.375rem, 1.3rem + 4.2vw, 4.75rem);
+  --fs-display: clamp(2.375rem, 1.3rem + 4.2vw, 4.5rem);
   --lh-body: 1.9;
   --lh-snug: 1.55;
   --lh-title: 1.35;
@@ -53,13 +55,13 @@
   --section-y: clamp(4.5rem, 2.2rem + 7vw, 8.5rem);
   --header-h: 4.75rem;
 
-  /* ---------- Shape: soft rounded panels, the NestJS-like surface language ---------- */
-  --r-xs: 8px;
-  --r-sm: 12px;
-  --r-md: 16px;
-  --r-lg: 20px;
-  --r-xl: 28px;
-  --radius: 10px;
+  /* ---------- Shape: soft rounded panels ---------- */
+  --r-xs: 10px;
+  --r-sm: 14px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --radius: 12px;
   --radius-pill: 999px;
 
   /* ---------- Motion ---------- */
@@ -72,34 +74,36 @@
   --dur-4: 900ms;
 }
 
-/* Paper theme: light surfaces for information-heavy sections. */
+/* Raised dark surface: a slightly lifted layer for rhythm between sections. */
 [data-theme='light'] {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --c-bg: #f4f7fc;
-  --c-bg-2: #ffffff;
-  --c-panel: #ffffff;
-  --c-panel-2: #eef3fb;
+  --c-bg: #0b0d0e;
+  --c-bg-2: #111415;
+  --c-panel: #171b1c;
+  --c-panel-2: #1d2223;
 
-  --c-text: #0a1220;
-  --c-text-2: #46536a;
-  --c-text-3: #5d6b82;
+  --c-text: #f4f7f6;
+  --c-text-2: #b7c1bd;
+  --c-text-3: #8f9a95;
 
-  --c-line: rgba(10, 18, 32, 0.12);
-  --c-line-2: rgba(10, 18, 32, 0.24);
-  --c-tint: rgba(10, 24, 48, 0.03);
-  --c-tint-2: rgba(10, 24, 48, 0.06);
+  --c-line: rgba(255, 255, 255, 0.09);
+  --c-line-2: rgba(255, 255, 255, 0.17);
+  --c-tint: rgba(255, 255, 255, 0.04);
+  --c-tint-2: rgba(255, 255, 255, 0.08);
 
-  --c-accent: #2457d6;
-  --c-accent-link: #1e4fd0;
-  --c-accent-soft: rgba(36, 87, 214, 0.1);
-  --c-btn: #1e4fd0;
-  --c-btn-hover: #1640ac;
-  --c-on-btn: #ffffff;
-  --c-focus: #1e4fd0;
-  --c-danger: #b3263c;
-  --c-grid: rgba(36, 87, 214, 0.1);
-  --c-shadow: 0 28px 60px -40px rgba(16, 34, 71, 0.4);
+  --c-accent: #34d69a;
+  --c-accent-link: #6ee8ba;
+  --c-accent-soft: rgba(52, 214, 154, 0.14);
+  --c-accent-glow: rgba(52, 214, 154, 0.3);
+  --c-btn: #f4f6f5;
+  --c-btn-hover: #ffffff;
+  --c-on-btn: #0a0c0b;
+  --c-focus: #6ee8ba;
+  --c-danger: #ff9aa8;
+  --c-grid: rgba(255, 255, 255, 0.05);
+  --c-shadow: 0 30px 80px -46px rgba(0, 0, 0, 0.95);
+  --c-shadow-glow: 0 0 0 1px rgba(52, 214, 154, 0.25), 0 24px 70px -30px rgba(52, 214, 154, 0.35);
 }
 
 :root[dir='rtl'] {

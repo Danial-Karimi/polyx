@@ -12,6 +12,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 1.25rem);
+  background: var(--c-bg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -115,9 +116,9 @@ main:focus {
   inset-inline-start: 0.75rem;
   z-index: 100;
   padding: 0.7rem 1.1rem;
-  border-radius: var(--radius);
-  background: var(--c-text);
-  color: var(--c-bg);
+  border-radius: var(--radius-pill);
+  background: var(--c-btn);
+  color: var(--c-on-btn);
   text-decoration: none;
 }
 /* Fully clipped until focused (more robust than moving it off-screen). */
@@ -172,12 +173,6 @@ main:focus {
 
 /* Numerals used as editorial indices are decorative chrome, never data. */
 .index {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Monospaced-looking Latin chrome: the family stays the same, spacing does the work. */
-.mono {
-  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 

@@ -91,7 +91,7 @@ describe('projects', () => {
 describe('technologies', () => {
   it('keeps the confirmed Next.js and React entries in the frontend layer', () => {
     const frontend = technologyCategories.find((c) => c.id === 'frontend');
-    expect(frontend?.items.map((i) => i.name)).toEqual(['Next.js', 'React', 'Tailwind css']);
+    expect(frontend?.items.map((i) => i.name)).toEqual(['Next.js', 'React', 'Tailwind CSS']);
     expect(unique(technologyCategories.map((c) => c.id))).toBe(true);
   });
   it('only lists items that have an id and a name', () => {
@@ -118,13 +118,12 @@ describe('design tokens', () => {
   const css = readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => readFileSync(path.join(dir, f), 'utf8'));
   const all = css.join('\n');
 
-  it('contains no green-dominant colour (green is prohibited as an accent)', () => {
-    const hexes = readFileSync(path.join(dir, 'tokens.css'), 'utf8').match(/#[0-9a-fA-F]{6}\b/g) ?? [];
+  it('defines the emerald accent and the deep dark surfaces in tokens', () => {
+    const tokens = readFileSync(path.join(dir, 'tokens.css'), 'utf8');
+    const hexes = tokens.match(/#[0-9a-fA-F]{6}\b/g) ?? [];
     expect(hexes.length).toBeGreaterThan(10);
-    for (const h of hexes) {
-      const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-      expect(g! > r! + 24 && g! > b! + 24).toBe(false);
-    }
+    expect(tokens).toContain('--c-accent: #2fce93');
+    expect(tokens).toContain('--c-bg: #08090a');
   });
 
   it('never uses a CSS custom property that is not defined somewhere', () => {

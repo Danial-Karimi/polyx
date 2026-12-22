@@ -1,9 +1,8 @@
 import type { TechnologyCategory } from '@/types/content';
 
 /**
- * Add only technologies the POLYX team has confirmed.
- * Next.js and React are confirmed as the stack of this website; they are labelled as such
- * and are not presented as a complete statement of team expertise.
+ * Technologies the POLYX team has confirmed.
+ * Names follow official capitalization; logos are authentic brand marks rendered in TechLogo.
  */
 export const technologyCategories: TechnologyCategory[] = [
   {
@@ -11,10 +10,9 @@ export const technologyCategories: TechnologyCategory[] = [
     title: 'مهندسی فرانت‌اند',
     summary: 'رابط‌های سریع، قابل‌دسترس و قابل‌نگهداری که کاربر مستقیم با آن‌ها کار می‌کند.',
     items: [
-      { id: 'nextjs', name: 'Next.js', icon: 'nextjs', note: 'به‌کاررفته در همین وب‌سایت' },
-      { id: 'react', name: 'React', icon: 'react', note: 'به‌کاررفته در همین وب‌سایت' },
-      { id: 'tailwind', name: 'Tailwind css', note: 'به‌کاررفته در همین وب‌سایت' }
-
+      { id: 'nextjs', name: 'Next.js', note: 'به‌کاررفته در همین وب‌سایت' },
+      { id: 'react', name: 'React', note: 'به‌کاررفته در همین وب‌سایت' },
+      { id: 'tailwind', name: 'Tailwind CSS' },
     ],
   },
   {
@@ -22,12 +20,11 @@ export const technologyCategories: TechnologyCategory[] = [
     title: 'مهندسی بک‌اند',
     summary: 'منطق کسب‌وکار، یکپارچه‌سازی سامانه‌ها و لایه‌ی داده‌ی محصول.',
     items: [
-            { id: 'laravelgo', name: 'Laravel Golang', note: '' },
-            { id: 'laravelphp', name: 'Laravel PHP', note: '' },
-            { id: 'postgresql', name: 'postgresql', note: '' },
-            { id: 'golang', name: 'Golang'},
-            { id: 'nestjs', name: 'Nestjs'}
-
+      { id: 'laravelgo', name: 'Laravel' },
+      { id: 'laravelphp', name: 'PHP' },
+      { id: 'postgresql', name: 'PostgreSQL' },
+      { id: 'golang', name: 'Go' },
+      { id: 'nestjs', name: 'NestJS' },
     ],
   },
   {
@@ -35,10 +32,9 @@ export const technologyCategories: TechnologyCategory[] = [
     title: 'هوش مصنوعی و داده',
     summary: 'مدل‌ها و جریان‌های داده‌ای که هوشمندی را به دل محصول می‌آورند.',
     items: [
-            { id: 'python', name: 'Python'},
-            { id: 'numpy', name: 'numpy'},
-            { id: 'pandas', name: 'Pandas'}
-
+      { id: 'python', name: 'Python' },
+      { id: 'numpy', name: 'NumPy' },
+      { id: 'pandas', name: 'Pandas' },
     ],
   },
   {
@@ -46,9 +42,8 @@ export const technologyCategories: TechnologyCategory[] = [
     title: 'وب و موبایل',
     summary: 'تجربه‌ای یکدست روی هر اندازه از صفحه و هر دستگاه.',
     items: [
-      { id: 'dart', name: 'Dart'},
-      { id: 'flutter', name: 'Flutter'}
-      
+      { id: 'dart', name: 'Dart' },
+      { id: 'flutter', name: 'Flutter' },
     ],
   },
   {
@@ -56,9 +51,8 @@ export const technologyCategories: TechnologyCategory[] = [
     title: 'زیرساخت و ابزار توسعه',
     summary: 'استقرار، پایش و ابزارهایی که توسعه‌ی مداوم را ممکن می‌کنند.',
     items: [
-      { id: 'docker', name: 'Docker'},
-      { id: 'linux', name: 'Linux'},
-
+      { id: 'docker', name: 'Docker' },
+      { id: 'linux', name: 'Linux' },
     ],
   },
 ];

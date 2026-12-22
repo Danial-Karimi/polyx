@@ -18,7 +18,11 @@ export type IconName =
   | 'instagram'
   | 'telegram'
   | 'nextjs'
-  | 'react';
+  | 'react'
+  | 'layers'
+  | 'cpu'
+  | 'sparkles'
+  | 'route';
 
 interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {
   name: IconName;
@@ -113,6 +117,26 @@ function glyph(name: IconName) {
           <ellipse cx="12" cy="12" rx="9.5" ry="3.9" {...stroke} />
           <ellipse cx="12" cy="12" rx="9.5" ry="3.9" transform="rotate(60 12 12)" {...stroke} />
           <ellipse cx="12" cy="12" rx="9.5" ry="3.9" transform="rotate(120 12 12)" {...stroke} />
+        </>
+      );
+    case 'layers':
+      return <path d="M12 3l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5" {...stroke} />;
+    case 'cpu':
+      return (
+        <>
+          <rect x="6" y="6" width="12" height="12" rx="2.5" {...stroke} />
+          <rect x="9.5" y="9.5" width="5" height="5" rx="1" {...stroke} />
+          <path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5" {...stroke} />
+        </>
+      );
+    case 'sparkles':
+      return <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z" {...stroke} />;
+    case 'route':
+      return (
+        <>
+          <circle cx="6" cy="18" r="2.5" {...stroke} />
+          <circle cx="18" cy="6" r="2.5" {...stroke} />
+          <path d="M8.5 18H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-5h5.5" {...stroke} />
         </>
       );
   }

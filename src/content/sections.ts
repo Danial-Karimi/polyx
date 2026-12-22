@@ -45,7 +45,6 @@ export const sections: Record<Exclude<SectionId, 'top'>, SectionCopy> = {
 };
 
 export const hero = {
-  eyebrow: 'استودیوی محصول نرم‌افزار و هوش مصنوعی',
   headline: 'ایده را به محصولی دقیق، هوشمند و ماندگار تبدیل می‌کنیم',
   description:
     'POLYX وب‌اپلیکیشن‌ها، سامانه‌های یکپارچه و محصولات مبتنی بر هوش مصنوعی را از تحلیل مسئله تا تحویل و توسعه‌ی بعدی طراحی و مهندسی می‌کند.',
@@ -53,5 +52,5 @@ export const hero = {
   secondaryCta: { label: 'مشاهده‌ی پروژه‌ها', href: '#projects' },
   scrollHint: { label: 'فناوری‌های ما', href: '#technologies' },
   visualLabel:
-    'نمای ساختاری نماد POLYX بر روی شبکه‌ی مدولار؛ پنج وجه و دو برش ۴۵ درجه',
+    'کنسول مهندسی POLYX؛ کارت‌های آماری، نمودار شماتیک مسیر محصول و لایه‌های فناوری',
 } as const;

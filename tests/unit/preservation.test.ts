@@ -127,18 +127,18 @@ describe('technology data is preserved', () => {
         items: [
           { id: 'nextjs', name: 'Next.js' },
           { id: 'react', name: 'React' },
-          { id: 'tailwind', name: 'Tailwind css' },
+          { id: 'tailwind', name: 'Tailwind CSS' },
         ],
       },
       {
         id: 'backend',
         title: 'مهندسی بک‌اند',
         items: [
-          { id: 'laravelgo', name: 'Laravel Golang' },
-          { id: 'laravelphp', name: 'Laravel PHP' },
-          { id: 'postgresql', name: 'postgresql' },
-          { id: 'golang', name: 'Golang' },
-          { id: 'nestjs', name: 'Nestjs' },
+          { id: 'laravelgo', name: 'Laravel' },
+          { id: 'laravelphp', name: 'PHP' },
+          { id: 'postgresql', name: 'PostgreSQL' },
+          { id: 'golang', name: 'Go' },
+          { id: 'nestjs', name: 'NestJS' },
         ],
       },
       {
@@ -146,7 +146,7 @@ describe('technology data is preserved', () => {
         title: 'هوش مصنوعی و داده',
         items: [
           { id: 'python', name: 'Python' },
-          { id: 'numpy', name: 'numpy' },
+          { id: 'numpy', name: 'NumPy' },
           { id: 'pandas', name: 'Pandas' },
         ],
       },

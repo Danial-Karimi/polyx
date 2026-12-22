@@ -58,7 +58,7 @@ test.describe('redesigned layout keeps every stored value on the page', () => {
 });
 
 test.describe('the visual system is applied', () => {
-  test('sections alternate light and dark surfaces', async ({ page }) => {
+  test('sections alternate deep and raised dark surfaces', async ({ page }) => {
     await page.goto('/');
     const themes = await page.$$eval('section[data-theme]', (els) =>
       els.map((e) => ({ id: e.id, theme: e.getAttribute('data-theme') })),
@@ -89,6 +89,6 @@ test.describe('the visual system is applied', () => {
     const outline = await tab.evaluate((el) => getComputedStyle(el).outlineWidth);
     expect(outline).not.toBe('0px');
     await page.locator('.tech-item').first().hover();
-    await expect(page.locator('.tech-item').first()).toHaveCSS('border-top-color', 'rgb(36, 87, 214)');
+    await expect(page.locator('.tech-item').first()).toHaveCSS('border-top-color', 'rgb(47, 206, 147)');
   });
 });

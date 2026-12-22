@@ -1,11 +1,17 @@
 import type { TechnologyItem as Item } from '@/types/content';
-import { Icon } from '@/components/ui/Icon';
+import { TechLogo } from '@/components/ui/TechLogo';
+
+const LOGO_IDS: Record<string, string> = {
+  laravelgo: 'laravel',
+  laravelphp: 'php',
+};
 
 export function TechnologyItem({ item }: { item: Item }) {
+  const logoId = LOGO_IDS[item.id] ?? item.id;
   return (
     <li className="tech-item">
       <span className="tech-item__icon" aria-hidden="true">
-        {item.icon ? <Icon name={item.icon} size={20} /> : <span className="tech-item__dot" />}
+        <TechLogo id={logoId} size={20} />
       </span>
       <span className="tech-item__text">
         <span className="tech-item__name">
