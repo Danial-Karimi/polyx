@@ -1,7 +1,7 @@
 import { emptyCategoryLabel, sections, showEmptyTechnologyCategories, technologyCategories } from '@/content';
 import { SectionContainer } from '@/components/layout/SectionContainer';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { TechnologyCategory } from './TechnologyCategory';
+import { TechSlider } from './TechSlider';
 
 export function Technologies() {
   const copy = sections.technologies;
@@ -17,11 +17,7 @@ export function Technologies() {
         description={copy.description}
         layout="split"
       />
-      <div className="tech-grid">
-        {categories.map((category, index) => (
-          <TechnologyCategory key={category.id} category={category} index={index + 1} />
-        ))}
-      </div>
+      <TechSlider categories={categories} />
       {categories.some((c) => c.items.length === 0) ? <p className="tech-note">{emptyCategoryLabel}</p> : null}
     </SectionContainer>
   );

@@ -32,11 +32,11 @@ test.describe('responsive layout', () => {
     await expect(page.locator('.site-nav')).toBeHidden();
   });
 
-  test('process is a horizontal timeline on desktop and a vertical one on mobile', async ({ page }) => {
+  test('process is a vertical connected timeline at every width', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     const rows = (sel: string) => page.locator(sel).evaluateAll((els) => new Set(els.map((e) => Math.round(e.getBoundingClientRect().top))).size);
-    expect(await rows('.process-step')).toBe(1);
+    expect(await rows('.process-step')).toBe(5);
     await page.setViewportSize({ width: 390, height: 800 });
     expect(await rows('.process-step')).toBe(5);
   });

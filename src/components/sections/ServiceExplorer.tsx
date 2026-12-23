@@ -8,6 +8,9 @@ import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { ServiceVisual } from './ServiceVisual';
 
+const NEXT_KEYS = ['ArrowDown', 'ArrowLeft'];
+const PREV_KEYS = ['ArrowUp', 'ArrowRight'];
+
 export function ServiceExplorer({ services }: { services: Service[] }) {
   const baseId = useId();
   const [activeId, setActiveId] = useState(services[0]?.id ?? '');
@@ -18,13 +21,13 @@ export function ServiceExplorer({ services }: { services: Service[] }) {
     if (focus) tabRefs.current[id]?.focus();
   };
 
-  // Vertical tab list (ARIA APG): Up/Down move selection, Home/End jump. Activation follows focus.
+  // Tab list (ARIA APG): arrows move selection, Home/End jump. Activation follows focus.
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+    if (![...NEXT_KEYS, ...PREV_KEYS, 'Home', 'End'].includes(event.key)) return;
     const index = services.findIndex((s) => s.id === activeId);
     let next = index;
-    if (event.key === 'ArrowDown') next = index + 1;
-    else if (event.key === 'ArrowUp') next = index - 1;
+    if (NEXT_KEYS.includes(event.key)) next = index + 1;
+    else if (PREV_KEYS.includes(event.key)) next = index - 1;
     else if (event.key === 'Home') next = 0;
     else next = services.length - 1;
     event.preventDefault();
@@ -34,46 +37,32 @@ export function ServiceExplorer({ services }: { services: Service[] }) {
 
   return (
     <div className="svc">
-      <div className="svc__side">
-        <p className="svc__side-label" aria-hidden="true">
-          ~/services
-        </p>
-        <div
-          className="svc__tabs"
-          role="tablist"
-          aria-orientation="vertical"
-          aria-label="حوزه‌های خدمات"
-          onKeyDown={onKeyDown}
-        >
-          {services.map((service, i) => {
-            const selected = service.id === activeId;
-            return (
-              <button
-                key={service.id}
-                ref={(el: HTMLButtonElement | null) => {
-                  tabRefs.current[service.id] = el;
-                }}
-                type="button"
-                role="tab"
-                id={`${baseId}-tab-${service.id}`}
-                aria-selected={selected}
-                aria-controls={`${baseId}-panel-${service.id}`}
-                tabIndex={selected ? 0 : -1}
-                className="svc__tab"
-                onClick={() => select(service.id)}
-              >
-                <span className="svc__tab-index" aria-hidden="true">
-                  {toFa(String(i + 1).padStart(2, '0'))}
-                </span>
-                <span className="svc__tab-title">{service.title}</span>
-                <Icon name="arrow-end" size={16} className="svc__tab-icon" />
-              </button>
-            );
-          })}
-        </div>
-        <p className="svc__side-foot" aria-hidden="true">
-          polyx.studio
-        </p>
+      <div className="svc__tabs" role="tablist" aria-label="حوزه‌های خدمات" onKeyDown={onKeyDown}>
+        {services.map((service, i) => {
+          const selected = service.id === activeId;
+          return (
+            <button
+              key={service.id}
+              ref={(el: HTMLButtonElement | null) => {
+                tabRefs.current[service.id] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`${baseId}-tab-${service.id}`}
+              aria-selected={selected}
+              aria-controls={`${baseId}-panel-${service.id}`}
+              tabIndex={selected ? 0 : -1}
+              className="svc__tab"
+              onClick={() => select(service.id)}
+            >
+              <span className="svc__tab-index" aria-hidden="true">
+                {toFa(String(i + 1).padStart(2, '0'))}
+              </span>
+              <span className="svc__tab-title">{service.title}</span>
+              <Icon name="arrow-end" size={16} className="svc__tab-icon" />
+            </button>
+          );
+        })}
       </div>
 
       <div className="svc__panels">
@@ -87,17 +76,6 @@ export function ServiceExplorer({ services }: { services: Service[] }) {
             tabIndex={0}
             className="facet svc__panel"
           >
-            <div className="svc__chrome" aria-hidden="true">
-              <span className="svc__chrome-dots">
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className="svc__chrome-path">
-                <bdi dir="ltr">{`polyx / ${service.id}.service.ts`}</bdi>
-              </span>
-              <span className="svc__chrome-state">active</span>
-            </div>
             <div className="svc__inner">
               <div className="svc__visual-wrap">
                 <ServiceVisual kind={service.visual} />

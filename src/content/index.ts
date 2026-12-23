@@ -1,7 +1,13 @@
 export { brand } from './brand';
 export { navigation, headerCta, skipLink } from './navigation';
 export { sections, hero } from './sections';
-export { technologyCategories, showEmptyTechnologyCategories, emptyCategoryLabel, emptyLayerLabel } from './technologies';
+export {
+  technologyCategories,
+  showEmptyTechnologyCategories,
+  emptyCategoryLabel,
+  emptyLayerLabel,
+  techUi,
+} from './technologies';
 export { services, servicesUi } from './services';
 export { projects, projectsUi } from './projects';
 export { processSteps } from './process';

@@ -60,7 +60,14 @@ export const technologyCategories: TechnologyCategory[] = [
 /** Set to false to hide layers that have no confirmed technologies yet. */
 export const showEmptyTechnologyCategories = true;
 
-/** Visible once, under the grid, when any layer has no confirmed technologies yet. */
-export const emptyCategoryLabel = 'فناوری‌های تأییدشده‌ی لایه‌های دیگر پس از نهایی شدن در همین‌جا اضافه می‌شوند.';
+/** Visible once, under the slider, when any layer has no confirmed technologies yet. */
+export const emptyCategoryLabel = 'فناوری‌های لایه‌های دیگر پس از نهایی شدن در همین‌جا اضافه می‌شوند.';
 /** Announced to screen readers for each empty layer. */
 export const emptyLayerLabel = 'فناوری‌ای برای این لایه هنوز ثبت نشده است.';
+
+export const techUi = {
+  previous: 'لایه‌ی قبلی',
+  next: 'لایه‌ی بعدی',
+  pagerLabel: 'انتخاب لایه‌ی فناوری',
+  slideLabel: (current: string, total: string) => `لایه ${current} از ${total}`,
+} as const;
