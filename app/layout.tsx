@@ -65,6 +65,9 @@ export const metadata: Metadata = {
     address: false,
     email: false,
   },
+  other: {
+    enamad: "63287940",
+  },
 };
 
 export const viewport: Viewport = {
