@@ -9,7 +9,7 @@ import { buildStructuredData } from "@/lib/structured-data";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: SITE.title,
+    default: "63287940",
     template: "%s | POLYX",
   },
   description: SITE.description,
